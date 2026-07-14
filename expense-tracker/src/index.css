@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* ---- Royal Ledger token system ---- */
+  --ink: #060a1c;            /* deepest background, near-black navy */
+  --royal-900: #0b1642;      /* base panel */
+  --royal-800: #10205e;      /* raised panel */
+  --royal-700: #182c78;      /* card border / hover */
+  --royal-600: #24398f;      /* subtle highlight edge */
+
+  --gold-100: #f4e3ad;       /* palest gold, for large text on royal */
+  --gold-300: #e8c766;       /* bright gold accent */
+  --gold-500: #d4af37;       /* primary gold */
+  --gold-700: #9c7d24;       /* deep gold / muted */
+  --gold-900: #6b5518;       /* darkest gold, shadows */
+
+  --parchment: #ece2c6;      /* warm text color, NOT white */
+  --parchment-dim: #b8ac8c;  /* secondary text */
+
+  --emerald: #2f9e6b;        /* income accent */
+  --rust: #c05a3a;           /* expense accent */
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  --shadow-deep: 0 20px 45px rgba(2, 5, 15, 0.55);
+  --shadow-soft: 0 8px 20px rgba(2, 5, 15, 0.35);
+
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { min-height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(212, 175, 55, 0.06), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(36, 57, 143, 0.35), transparent 55%),
+    var(--ink);
+  color: var(--parchment);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--gold-500); color: var(--ink); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--gold-700), var(--gold-500));
+  border-radius: 10px;
+  border: 2px solid var(--royal-900);
+}
+
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold-300); outline-offset: 2px; }
+
+.app-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 16px 80px;
+}
+@media (min-width: 768px) {
+  .app-shell { padding: 32px 32px 100px; }
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-700) 15%, var(--gold-300) 50%, var(--gold-700) 85%, transparent);
+  opacity: 0.7;
+  margin: 28px 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
